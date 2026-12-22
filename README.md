@@ -36,19 +36,19 @@ data/
 
 ```bash
 python train_stage1.py --data_path ./data --epochs 100 \
-    --batch_size 4 --accum_iter 32 --lr 1e-4 --out output_dir/stage1.pth
+    --batch_size 32 --accum_iter 2 --lr 1e-4 --out output_dir/stage1.pth
 ```
 
 ## Stage 2: joint training
 
 ```bash
 python train_stage2.py --dataset VOC --data_path ./data \
-    --channel_type AWGN --batch_size 16 --accum_iter 16 --epochs 300 \
+    --channel_type AWGN --batch_size 16 --accum_iter 4 --epochs 300 \
     --init_encoder output_dir/stage1.pth --output_dir ./output_dir
 ```
 
-`--dataset cityscapes` trains on Cityscapes. `--channel_type` can be `AWGN`,
-`Fading` or `Doppler`. The SNR is sampled uniformly from [-3, 24] dB and the mask
+`--dataset cityscapes` trains on Cityscapes. `--channel_type` can be `AWGN` or
+`Fading`. The SNR is sampled uniformly from [-3, 24] dB and the mask
 ratio from {1/3, 1/2, 2/3, 3/4, 5/6, 7/8} at every iteration.
 
 ## Evaluation
