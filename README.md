@@ -72,6 +72,6 @@ saves the masked input and the reconstruction.
 | `engine.py` | Training loop |
 | `model/AMJSCC.py` | AMJSCC network |
 | `model/blocks.py` | Swin / ViT blocks, gate MLP and position embedding |
-| `model/channel.py` | AWGN, Rayleigh fading and Doppler channels (block fading with log-normal shadowing and a random phase per block, Eq. (7)) |
-| `util/data.py` | PASCAL VOC dataset |
+| `model/channel.py` | AWGN and Rayleigh fading channels |
+| `util/data.py` | PASCAL VOC / Cityscapes dataset |
 | `util/ms_ssim.py` | MS-SSIM |
